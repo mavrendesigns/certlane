@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CertLane: we track your vendors’ insurance certificates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f8fb; --surface:#ffffff; --ink:#0f1b2d; --muted:#4a5a70; --line:#d5dde8;
+  --accent:#0b5fff; --accent-ink:#ffffff; --ok:#0b7a5a; --warn:#9a6700; --bad:#b3261e;
+  --okbg:#e3f4ee; --warnbg:#fff3d6; --badbg:#fde8e6;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1420; --surface:#142033; --ink:#eaf0f8; --muted:#9fb0c6; --line:#27384f;
+    --accent:#5b93ff; --accent-ink:#06142e; --ok:#4cc9a0; --warn:#f0b84a; --bad:#ff8a80;
+    --okbg:#10352b; --warnbg:#3a2d0c; --badbg:#3d1a17; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1420; --surface:#142033; --ink:#eaf0f8; --muted:#9fb0c6; --line:#27384f;
+  --accent:#5b93ff; --accent-ink:#06142e; --ok:#4cc9a0; --warn:#f0b84a; --bad:#ff8a80;
+  --okbg:#10352b; --warnbg:#3a2d0c; --badbg:#3d1a17; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:6px;font-weight:500;text-decoration:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding:36px 0 64px}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:46ch;margin:20px 0 28px}
+.fine{font-size:14px;color:var(--muted);margin-top:12px}
+.ledger{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ledger h3{font-size:15px;font-weight:600;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.row{display:grid;grid-template-columns:1.5fr 1fr auto;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px;align-items:center}
+.row:last-child{border-bottom:0}
+.tag{font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:28px;letter-spacing:-.01em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cols h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.cols p{margin:0;color:var(--muted)}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px}
+.amt{font:800 48px "Bricolage Grotesque",sans-serif}
+.card ul{padding-left:20px;color:var(--muted)}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:760px){.hero,.price,.cols{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row span:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">CertLane</div><a class="btn" href="mailto:hello@certlane.com?subject=Start%20my%20CertLane%20trial">Start a trial</a></nav>
+
+<header class="hero">
+  <div>
+    <h1>Never find out about an expired insurance certificate the hard way.</h1>
+    <p>Send us your vendor list. We collect every certificate of insurance, check it against your requirements, and chase anyone who is missing or expired, so your records are always audit-ready.</p>
+    <a class="btn" href="mailto:hello@certlane.com?subject=Start%20my%20CertLane%20trial">Start your 14-day trial</a>
+    <div class="fine">Money back in the first 14 days if it’s not worth it.</div>
+  </div>
+  <div class="ledger" aria-label="Example vendor compliance list">
+    <h3>Vendor compliance, example</h3>
+    <div class="row"><strong>Ridge Roofing LLC</strong><span>Exp. Mar 14</span><span class="tag ok">Compliant</span></div>
+    <div class="row"><strong>Lopez Plumbing</strong><span>Exp. in 12 days</span><span class="tag warn">Reminder sent</span></div>
+    <div class="row"><strong>Summit Electric</strong><span>Exp. Jan 2</span><span class="tag bad">Expired</span></div>
+    <div class="row"><strong>Clear View Windows</strong><span>Limit $500k</span><span class="tag bad">Below $1M</span></div>
+    <div class="row"><strong>Bright Landscaping</strong><span>Exp. Aug 30</span><span class="tag ok">Compliant</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>What happens after you sign up</h2>
+  <div class="cols">
+    <div><h3>You send the vendor list</h3><p>A spreadsheet or even a forwarded email. We set up your insurance requirements: coverage types, minimum limits, and who must be named as additional insured.</p></div>
+    <div><h3>We collect and check</h3><p>Vendors get a simple upload link. We read each certificate, compare it with your requirements, and flag every gap with the reason.</p></div>
+    <div><h3>We keep chasing</h3><p>Reminders go out before expiry and continue until the new certificate arrives. You get a monthly report and an export you can hand to an auditor or insurer.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Simple pricing</h2>
+  <div class="price">
+    <div class="card">
+      <div class="amt">$250<span style="font-size:18px;font-weight:400">/month</span></div>
+      <p>Up to 50 vendors. Additional vendors are $4 each per month.</p>
+      <ul><li>Certificate collection and checking</li><li>Expiry tracking and vendor reminders</li><li>Monthly compliance report</li><li>Cancel anytime</li></ul>
+      <a class="btn" href="mailto:hello@certlane.com?subject=Start%20my%20CertLane%20trial">Start your 14-day trial</a>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:10px">Who this is for</h3>
+      <p style="color:var(--muted)">Property managers, general contractors, HOAs, and facilities teams who track vendor insurance in spreadsheets and email, and don’t want to hire someone just for that.</p>
+      <p style="color:var(--muted)">A person reviews anything we’re unsure about. Final compliance decisions stay with you.</p>
+    </div>
+  </div>
+</section>
+
+<footer>CertLane · hello@certlane.com</footer>
+</div>
+</body>
+</html>
